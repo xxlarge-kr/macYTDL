@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { invoke } from '@tauri-apps/api/core';
+import { invoke, isTauri } from '@tauri-apps/api/core';
 
 interface QualityOption {
   label: string;
@@ -22,8 +22,18 @@ function App() {
   const [isDownloading, setIsDownloading] = useState(false);
   const [statusMessage, setStatusMessage] = useState('');
 
+  const ensureTauri = () => {
+    if (!isTauri()) {
+      setStatusMessage(
+        'Tauri 앱으로 실행해주세요. 브라우저(localhost)가 아닌 npm run tauri dev 또는 .app을 사용하세요.'
+      );
+      return false;
+    }
+    return true;
+  };
+
   const fetchVideoInfo = async () => {
-    if (!url) return;
+    if (!url || !ensureTauri()) return;
     setIsLoading(true);
     setStatusMessage('');
 
@@ -40,7 +50,7 @@ function App() {
   };
 
   const startDownload = async () => {
-    if (!url || !videoInfo) return;
+    if (!url || !videoInfo || !ensureTauri()) return;
 
     setIsDownloading(true);
     setStatusMessage('다운로드 시작...');

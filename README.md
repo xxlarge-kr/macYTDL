@@ -29,8 +29,20 @@ npm install
 npm run tauri dev
 ```
 
-## 빌드
+## 빌드 (DMG)
 
 ```bash
-npm run tauri build
+./scripts/build-release.sh
 ```
+
+빌드 결과물: `src-tauri/target/release/bundle/dmg/macYTDL_0.1.0_aarch64.dmg`
+
+## 문제 해결
+
+### `Cannot read properties of undefined (reading 'invoke')`
+
+DMG 문제가 아닙니다. **브라우저에서 앱을 연 경우** 발생합니다.
+
+- ❌ `npm run dev` 후 `http://localhost:1420` 브라우저 접속
+- ✅ `npm run tauri dev` 로 실행
+- ✅ DMG에서 설치한 **macYTDL.app** 실행

@@ -1,0 +1,9 @@
+[[permission]]
+identifier = "allow-get-video-info"
+description = "Allows fetching video info via yt-dlp"
+commands.allow = ["get_video_info"]
+
+[[permission]]
+identifier = "allow-download-video"
+description = "Allows downloading videos via yt-dlp"
+commands.allow = ["download_video"]
